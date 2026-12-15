@@ -1,0 +1,635 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="24765" targetRuntime="iOS.CocoaTouch" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="nav-root">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24743"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <!--Navigation Controller-->
+        <scene sceneID="scene-nav">
+            <objects>
+                <navigationController id="nav-root" sceneMemberID="viewController">
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="dbJ-3h-pRr">
+                        <rect key="frame" x="0.0" y="118" width="393" height="54"/>
+                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                    </navigationBar>
+                    <connections>
+                        <segue destination="menu-vc" kind="relationship" relationship="rootViewController" id="nav-menu"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="nav-first" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-247" y="5"/>
+        </scene>
+        <!--QuickBites-->
+        <scene sceneID="scene-menu">
+            <objects>
+                <viewController storyboardIdentifier="MenuViewController" id="menu-vc" customClass="MenuViewController" customModule="QuickBites" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="menu-view">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                        <subviews>
+                            <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Search food or buffets" translatesAutoresizingMaskIntoConstraints="NO" id="menu-search">
+                                <rect key="frame" x="20" y="186" width="353" height="42"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                <textInputTraits key="textInputTraits" returnKeyType="search"/>
+                                <connections>
+                                    <action selector="searchChanged:" destination="menu-vc" eventType="editingChanged" id="menu-search-change"/>
+                                </connections>
+                            </textField>
+                            <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="menu-cats">
+                                <rect key="frame" x="20" y="240" width="353" height="35"/>
+                                <segments>
+                                    <segment title="All"/>
+                                    <segment title="Chicken"/>
+                                    <segment title="Beef"/>
+                                    <segment title="Seafood"/>
+                                    <segment title="Veg"/>
+                                </segments>
+                                <connections>
+                                    <action selector="categoryChanged:" destination="menu-vc" eventType="valueChanged" id="menu-category-change"/>
+                                </connections>
+                            </segmentedControl>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Today's menu · KBTU Main Building" textAlignment="natural" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="menu-campus">
+                                <rect key="frame" x="20" y="286" width="353" height="17"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                <color key="textColor" red="0.29999999999999999" green="0.38" blue="0.32000000000000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                            </label>
+                            <activityIndicatorView opaque="NO" contentMode="scaleToFill" style="medium" translatesAutoresizingMaskIntoConstraints="NO" id="menu-spinner">
+                                <rect key="frame" x="186.66666666666666" y="439" width="20" height="20"/>
+                            </activityIndicatorView>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Loading today's menu…" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" translatesAutoresizingMaskIntoConstraints="NO" id="menu-status">
+                                <rect key="frame" x="20" y="469" width="353" height="18"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                            </label>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="none" rowHeight="92" estimatedRowHeight="92" sectionHeaderHeight="22" sectionFooterHeight="22" translatesAutoresizingMaskIntoConstraints="NO" id="menu-table">
+                                <rect key="frame" x="12" y="311" width="369" height="473"/>
+                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <prototypes>
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" reuseIdentifier="MealCell" rowHeight="92" id="menu-cell" customClass="MealTableViewCell" customModule="QuickBites" customModuleProvider="target">
+                                        <rect key="frame" x="0.0" y="50" width="369" height="92"/>
+                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="menu-cell" id="meal-cell-content">
+                                            <rect key="frame" x="0.0" y="0.0" width="369" height="92"/>
+                                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                            <subviews>
+                                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="meal-image">
+                                                    <rect key="frame" x="8" y="12" width="68" height="68"/>
+                                                </imageView>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Chicken Pilaf" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="meal-name">
+                                                    <rect key="frame" x="88" y="12.999999999999998" width="219" height="19.333333333333329"/>
+                                                    <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="16"/>
+                                                </label>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Rice and chicken" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="meal-subtitle">
+                                                    <rect key="frame" x="88" y="34.333333333333336" width="219" height="14.333333333333336"/>
+                                                    <fontDescription key="fontDescription" type="system" pointSize="12"/>
+                                                    <color key="textColor" red="0.41999999999999998" green="0.47999999999999998" blue="0.42999999999999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                </label>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="1,200 ₸" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="meal-price">
+                                                    <rect key="frame" x="88" y="50.666666666666664" width="50.333333333333343" height="16.999999999999993"/>
+                                                    <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="14"/>
+                                                    <color key="textColor" red="0.10000000000000001" green="0.41999999999999998" blue="0.27000000000000002" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                </label>
+                                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="meal-add">
+                                                    <rect key="frame" x="315" y="26" width="44" height="40"/>
+                                                    <fontDescription key="fontDescription" type="boldSystem" pointSize="22"/>
+                                                    <state key="normal" title="+"/>
+                                                    <connections>
+                                                        <action selector="addTapped:" destination="menu-cell" eventType="touchUpInside" id="meal-add-action"/>
+                                                    </connections>
+                                                </button>
+                                            </subviews>
+                                            <constraints>
+                                                <constraint firstItem="meal-add" firstAttribute="centerY" secondItem="meal-cell-content" secondAttribute="centerY" id="cell-add-center"/>
+                                                <constraint firstItem="meal-add" firstAttribute="height" constant="40" id="cell-add-height"/>
+                                                <constraint firstItem="meal-add" firstAttribute="trailing" secondItem="meal-cell-content" secondAttribute="trailing" constant="-10" id="cell-add-trail"/>
+                                                <constraint firstItem="meal-add" firstAttribute="width" constant="44" id="cell-add-width"/>
+                                                <constraint firstItem="meal-image" firstAttribute="centerY" secondItem="meal-cell-content" secondAttribute="centerY" id="cell-image-center"/>
+                                                <constraint firstItem="meal-image" firstAttribute="height" constant="68" id="cell-image-height"/>
+                                                <constraint firstItem="meal-image" firstAttribute="leading" secondItem="meal-cell-content" secondAttribute="leading" constant="8" id="cell-image-lead"/>
+                                                <constraint firstItem="meal-image" firstAttribute="width" constant="68" id="cell-image-width"/>
+                                                <constraint firstItem="meal-name" firstAttribute="leading" secondItem="meal-image" secondAttribute="trailing" constant="12" id="cell-name-lead"/>
+                                                <constraint firstItem="meal-name" firstAttribute="top" secondItem="meal-image" secondAttribute="top" constant="1" id="cell-name-top"/>
+                                                <constraint firstItem="meal-name" firstAttribute="trailing" secondItem="meal-add" secondAttribute="leading" constant="-8" id="cell-name-trail"/>
+                                                <constraint firstItem="meal-price" firstAttribute="leading" secondItem="meal-name" secondAttribute="leading" id="cell-price-lead"/>
+                                                <constraint firstItem="meal-price" firstAttribute="top" secondItem="meal-subtitle" secondAttribute="bottom" constant="2" id="cell-price-top"/>
+                                                <constraint firstItem="meal-subtitle" firstAttribute="leading" secondItem="meal-name" secondAttribute="leading" id="cell-sub-lead"/>
+                                                <constraint firstItem="meal-subtitle" firstAttribute="top" secondItem="meal-name" secondAttribute="bottom" constant="2" id="cell-sub-top"/>
+                                                <constraint firstItem="meal-subtitle" firstAttribute="trailing" secondItem="meal-name" secondAttribute="trailing" id="cell-sub-trail"/>
+                                            </constraints>
+                                        </tableViewCellContentView>
+                                        <connections>
+                                            <outlet property="addButton" destination="meal-add" id="cell-out-add"/>
+                                            <outlet property="mealImageView" destination="meal-image" id="cell-out-image"/>
+                                            <outlet property="nameLabel" destination="meal-name" id="cell-out-name"/>
+                                            <outlet property="priceLabel" destination="meal-price" id="cell-out-price"/>
+                                            <outlet property="subtitleLabel" destination="meal-subtitle" id="cell-out-subtitle"/>
+                                        </connections>
+                                    </tableViewCell>
+                                </prototypes>
+                                <connections>
+                                    <outlet property="dataSource" destination="menu-vc" id="menu-data"/>
+                                    <outlet property="delegate" destination="menu-vc" id="menu-delegate"/>
+                                </connections>
+                            </tableView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="menu-safe"/>
+                        <color key="backgroundColor" red="0.96999999999999997" green="0.96999999999999997" blue="0.93999999999999995" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <constraints>
+                            <constraint firstItem="menu-campus" firstAttribute="leading" secondItem="menu-search" secondAttribute="leading" id="menu-campus-leading"/>
+                            <constraint firstItem="menu-campus" firstAttribute="top" secondItem="menu-cats" secondAttribute="bottom" constant="12" id="menu-campus-top"/>
+                            <constraint firstItem="menu-campus" firstAttribute="trailing" secondItem="menu-search" secondAttribute="trailing" id="menu-campus-trailing"/>
+                            <constraint firstItem="menu-cats" firstAttribute="height" constant="34" id="menu-cats-height"/>
+                            <constraint firstItem="menu-cats" firstAttribute="leading" secondItem="menu-search" secondAttribute="leading" id="menu-cats-leading"/>
+                            <constraint firstItem="menu-cats" firstAttribute="top" secondItem="menu-search" secondAttribute="bottom" constant="12" id="menu-cats-top"/>
+                            <constraint firstItem="menu-cats" firstAttribute="trailing" secondItem="menu-search" secondAttribute="trailing" id="menu-cats-trailing"/>
+                            <constraint firstItem="menu-search" firstAttribute="height" constant="42" id="menu-search-height"/>
+                            <constraint firstItem="menu-search" firstAttribute="leading" secondItem="menu-safe" secondAttribute="leading" constant="20" id="menu-search-leading"/>
+                            <constraint firstItem="menu-search" firstAttribute="top" secondItem="menu-safe" secondAttribute="top" constant="14" id="menu-search-top"/>
+                            <constraint firstItem="menu-search" firstAttribute="trailing" secondItem="menu-safe" secondAttribute="trailing" constant="-20" id="menu-search-trailing"/>
+                            <constraint firstItem="menu-spinner" firstAttribute="bottom" secondItem="menu-status" secondAttribute="top" constant="-10" id="menu-spinner-bottom"/>
+                            <constraint firstItem="menu-spinner" firstAttribute="centerX" secondItem="menu-status" secondAttribute="centerX" id="menu-spinner-centerx"/>
+                            <constraint firstItem="menu-status" firstAttribute="centerX" secondItem="menu-safe" secondAttribute="centerX" id="menu-status-centerx"/>
+                            <constraint firstItem="menu-status" firstAttribute="centerY" secondItem="menu-safe" secondAttribute="centerY" id="menu-status-centery"/>
+                            <constraint firstItem="menu-status" firstAttribute="leading" secondItem="menu-search" secondAttribute="leading" id="menu-status-leading"/>
+                            <constraint firstItem="menu-status" firstAttribute="trailing" secondItem="menu-search" secondAttribute="trailing" id="menu-status-trailing"/>
+                            <constraint firstItem="menu-table" firstAttribute="bottom" secondItem="menu-safe" secondAttribute="bottom" id="menu-table-bottom"/>
+                            <constraint firstItem="menu-table" firstAttribute="leading" secondItem="menu-safe" secondAttribute="leading" constant="12" id="menu-table-leading"/>
+                            <constraint firstItem="menu-table" firstAttribute="top" secondItem="menu-campus" secondAttribute="bottom" constant="8" id="menu-table-top"/>
+                            <constraint firstItem="menu-table" firstAttribute="trailing" secondItem="menu-safe" secondAttribute="trailing" constant="-12" id="menu-table-trailing"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="QuickBites" id="menu-navitem">
+                        <barButtonItem key="leftBarButtonItem" title="Filter" id="menu-filter">
+                            <connections>
+                                <action selector="filterTapped:" destination="menu-vc" id="menu-filter-action"/>
+                            </connections>
+                        </barButtonItem>
+                        <barButtonItem key="rightBarButtonItem" title="Cart (0)" id="menu-cart">
+                            <connections>
+                                <action selector="cartTapped:" destination="menu-vc" id="menu-cart-action"/>
+                            </connections>
+                        </barButtonItem>
+                    </navigationItem>
+                    <connections>
+                        <outlet property="activityIndicator" destination="menu-spinner" id="menu-out-spinner"/>
+                        <outlet property="cartButton" destination="menu-cart" id="menu-out-cart"/>
+                        <outlet property="categoryControl" destination="menu-cats" id="menu-out-cats"/>
+                        <outlet property="searchField" destination="menu-search" id="menu-out-search"/>
+                        <outlet property="statusLabel" destination="menu-status" id="menu-out-status"/>
+                        <outlet property="tableView" destination="menu-table" id="menu-out-table"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="menu-first" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-772" y="-672"/>
+        </scene>
+        <!--Filters-->
+        <scene sceneID="scene-filter">
+            <objects>
+                <viewController storyboardIdentifier="FilterViewController" id="filter-vc" customClass="FilterViewController" customModule="QuickBites" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="filter-view">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                        <subviews>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Filter menu" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="filter-title">
+                                <rect key="frame" x="24" y="138" width="125" height="28.666666666666657"/>
+                                <fontDescription key="fontDescription" type="boldSystem" pointSize="24"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Category" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="filter-category-label">
+                                <rect key="frame" x="24" y="190.66666666666666" width="70" height="19.333333333333343"/>
+                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="16"/>
+                            </label>
+                            <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="filter-category">
+                                <rect key="frame" x="24" y="218" width="345" height="32"/>
+                                <segments>
+                                    <segment title="All"/>
+                                    <segment title="Chicken"/>
+                                    <segment title="Beef"/>
+                                    <segment title="Seafood"/>
+                                    <segment title="Veg"/>
+                                </segments>
+                            </segmentedControl>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Sort by" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="filter-sort-label">
+                                <rect key="frame" x="23.999999999999996" y="269" width="54.666666666666657" height="19.333333333333314"/>
+                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="16"/>
+                            </label>
+                            <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="filter-sort">
+                                <rect key="frame" x="24" y="296.33333333333331" width="345" height="32"/>
+                                <segments>
+                                    <segment title="Popular"/>
+                                    <segment title="Price"/>
+                                    <segment title="Name"/>
+                                </segments>
+                            </segmentedControl>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="filter-apply">
+                                <rect key="frame" x="24" y="351.33333333333331" width="345" height="50"/>
+                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="17"/>
+                                <state key="normal" title="Apply filters"/>
+                                <connections>
+                                    <action selector="applyTapped:" destination="filter-vc" eventType="touchUpInside" id="filter-apply-action"/>
+                                </connections>
+                            </button>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="filter-safe"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="filter-apply" firstAttribute="height" constant="50" id="f-apply-height"/>
+                            <constraint firstItem="filter-apply" firstAttribute="leading" secondItem="filter-title" secondAttribute="leading" id="f-apply-leading"/>
+                            <constraint firstItem="filter-apply" firstAttribute="top" secondItem="filter-sort" secondAttribute="bottom" constant="24" id="f-apply-top"/>
+                            <constraint firstItem="filter-apply" firstAttribute="trailing" secondItem="filter-safe" secondAttribute="trailing" constant="-24" id="f-apply-trailing"/>
+                            <constraint firstItem="filter-category" firstAttribute="leading" secondItem="filter-title" secondAttribute="leading" id="f-cat-leading"/>
+                            <constraint firstItem="filter-category" firstAttribute="top" secondItem="filter-category-label" secondAttribute="bottom" constant="8" id="f-cat-top"/>
+                            <constraint firstItem="filter-category" firstAttribute="trailing" secondItem="filter-safe" secondAttribute="trailing" constant="-24" id="f-cat-trailing"/>
+                            <constraint firstItem="filter-category-label" firstAttribute="leading" secondItem="filter-title" secondAttribute="leading" id="f-catlabel-leading"/>
+                            <constraint firstItem="filter-category-label" firstAttribute="top" secondItem="filter-title" secondAttribute="bottom" constant="24" id="f-catlabel-top"/>
+                            <constraint firstItem="filter-sort" firstAttribute="leading" secondItem="filter-title" secondAttribute="leading" id="f-sort-leading"/>
+                            <constraint firstItem="filter-sort" firstAttribute="top" secondItem="filter-sort-label" secondAttribute="bottom" constant="8" id="f-sort-top"/>
+                            <constraint firstItem="filter-sort" firstAttribute="trailing" secondItem="filter-safe" secondAttribute="trailing" constant="-24" id="f-sort-trailing"/>
+                            <constraint firstItem="filter-sort-label" firstAttribute="leading" secondItem="filter-title" secondAttribute="leading" id="f-sortlabel-leading"/>
+                            <constraint firstItem="filter-sort-label" firstAttribute="top" secondItem="filter-category" secondAttribute="bottom" constant="20" id="f-sortlabel-top"/>
+                            <constraint firstItem="filter-title" firstAttribute="leading" secondItem="filter-safe" secondAttribute="leading" constant="24" id="f-title-leading"/>
+                            <constraint firstItem="filter-title" firstAttribute="top" secondItem="filter-safe" secondAttribute="top" constant="20" id="f-title-top"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Filters" id="filter-nav"/>
+                    <connections>
+                        <outlet property="applyButton" destination="filter-apply" id="f-out-apply"/>
+                        <outlet property="categoryControl" destination="filter-category" id="f-out-cat"/>
+                        <outlet property="sortControl" destination="filter-sort" id="f-out-sort"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="filter-first" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-772" y="-672"/>
+        </scene>
+        <!--Meal details-->
+        <scene sceneID="scene-detail">
+            <objects>
+                <viewController storyboardIdentifier="MealDetailViewController" id="detail-vc" customClass="MealDetailViewController" customModule="QuickBites" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="detail-view">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                        <subviews>
+                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="detail-scroll">
+                                <rect key="frame" x="0.0" y="118" width="393" height="598"/>
+                                <subviews>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="detail-content">
+                                        <rect key="frame" x="0.0" y="0.0" width="393" height="485"/>
+                                        <subviews>
+                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" translatesAutoresizingMaskIntoConstraints="NO" id="detail-image">
+                                                <rect key="frame" x="0.0" y="0.0" width="393" height="220"/>
+                                            </imageView>
+                                            <activityIndicatorView opaque="NO" contentMode="scaleToFill" style="medium" translatesAutoresizingMaskIntoConstraints="NO" id="detail-spinner">
+                                                <rect key="frame" x="186.66666666666666" y="100" width="20" height="20"/>
+                                            </activityIndicatorView>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Meal name" lineBreakMode="tailTruncation" numberOfLines="0" translatesAutoresizingMaskIntoConstraints="NO" id="detail-name">
+                                                <rect key="frame" x="20" y="238" width="353" height="31.333333333333314"/>
+                                                <fontDescription key="fontDescription" type="boldSystem" pointSize="26"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Category · Cuisine" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="detail-category">
+                                                <rect key="frame" x="20" y="275.33333333333331" width="353" height="17"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                <color key="textColor" red="0.34999999999999998" green="0.41999999999999998" blue="0.35999999999999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="1,200 ₸" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="detail-price">
+                                                <rect key="frame" x="20" y="302.33333333333331" width="74.333333333333329" height="25.333333333333314"/>
+                                                <fontDescription key="fontDescription" type="boldSystem" pointSize="21"/>
+                                                <color key="textColor" red="0.10000000000000001" green="0.41999999999999998" blue="0.27000000000000002" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Ingredients" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="detail-ing-title">
+                                                <rect key="frame" x="19.999999999999993" y="345.66666666666669" width="95.333333333333314" height="21.666666666666686"/>
+                                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="18"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Loading ingredients…" lineBreakMode="tailTruncation" numberOfLines="0" translatesAutoresizingMaskIntoConstraints="NO" id="detail-ingredients">
+                                                <rect key="frame" x="20" y="375.33333333333331" width="353" height="18"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Preparation" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="detail-instructions-title">
+                                                <rect key="frame" x="20" y="413.33333333333337" width="98" height="21.666666666666686"/>
+                                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="18"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Loading recipe…" lineBreakMode="tailTruncation" numberOfLines="0" translatesAutoresizingMaskIntoConstraints="NO" id="detail-instructions">
+                                                <rect key="frame" x="20" y="443" width="353" height="18"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                            </label>
+                                        </subviews>
+                                        <constraints>
+                                            <constraint firstItem="detail-category" firstAttribute="leading" secondItem="detail-name" secondAttribute="leading" id="d-cat-leading"/>
+                                            <constraint firstItem="detail-category" firstAttribute="top" secondItem="detail-name" secondAttribute="bottom" constant="6" id="d-cat-top"/>
+                                            <constraint firstItem="detail-category" firstAttribute="trailing" secondItem="detail-name" secondAttribute="trailing" id="d-cat-trailing"/>
+                                            <constraint firstItem="detail-image" firstAttribute="height" constant="220" id="d-image-height"/>
+                                            <constraint firstItem="detail-image" firstAttribute="leading" secondItem="detail-content" secondAttribute="leading" id="d-image-leading"/>
+                                            <constraint firstItem="detail-image" firstAttribute="top" secondItem="detail-content" secondAttribute="top" id="d-image-top"/>
+                                            <constraint firstItem="detail-image" firstAttribute="trailing" secondItem="detail-content" secondAttribute="trailing" id="d-image-trailing"/>
+                                            <constraint firstItem="detail-ingredients" firstAttribute="leading" secondItem="detail-name" secondAttribute="leading" id="d-ingredients-leading"/>
+                                            <constraint firstItem="detail-ingredients" firstAttribute="top" secondItem="detail-ing-title" secondAttribute="bottom" constant="8" id="d-ingredients-top"/>
+                                            <constraint firstItem="detail-ingredients" firstAttribute="trailing" secondItem="detail-name" secondAttribute="trailing" id="d-ingredients-trailing"/>
+                                            <constraint firstItem="detail-ing-title" firstAttribute="leading" secondItem="detail-name" secondAttribute="leading" id="d-ingtitle-leading"/>
+                                            <constraint firstItem="detail-ing-title" firstAttribute="top" secondItem="detail-price" secondAttribute="bottom" constant="18" id="d-ingtitle-top"/>
+                                            <constraint firstItem="detail-instructions" firstAttribute="bottom" secondItem="detail-content" secondAttribute="bottom" constant="-24" id="d-instructions-bottom"/>
+                                            <constraint firstItem="detail-instructions" firstAttribute="leading" secondItem="detail-name" secondAttribute="leading" id="d-instructions-leading"/>
+                                            <constraint firstItem="detail-instructions-title" firstAttribute="leading" secondItem="detail-name" secondAttribute="leading" id="d-instructions-title-leading"/>
+                                            <constraint firstItem="detail-instructions-title" firstAttribute="top" secondItem="detail-ingredients" secondAttribute="bottom" constant="20" id="d-instructions-title-top"/>
+                                            <constraint firstItem="detail-instructions" firstAttribute="top" secondItem="detail-instructions-title" secondAttribute="bottom" constant="8" id="d-instructions-top"/>
+                                            <constraint firstItem="detail-instructions" firstAttribute="trailing" secondItem="detail-name" secondAttribute="trailing" id="d-instructions-trailing"/>
+                                            <constraint firstItem="detail-name" firstAttribute="leading" secondItem="detail-content" secondAttribute="leading" constant="20" id="d-name-leading"/>
+                                            <constraint firstItem="detail-name" firstAttribute="top" secondItem="detail-image" secondAttribute="bottom" constant="18" id="d-name-top"/>
+                                            <constraint firstItem="detail-name" firstAttribute="trailing" secondItem="detail-content" secondAttribute="trailing" constant="-20" id="d-name-trailing"/>
+                                            <constraint firstItem="detail-price" firstAttribute="leading" secondItem="detail-name" secondAttribute="leading" id="d-price-leading"/>
+                                            <constraint firstItem="detail-price" firstAttribute="top" secondItem="detail-category" secondAttribute="bottom" constant="10" id="d-price-top"/>
+                                            <constraint firstItem="detail-spinner" firstAttribute="centerX" secondItem="detail-image" secondAttribute="centerX" id="d-spin-x"/>
+                                            <constraint firstItem="detail-spinner" firstAttribute="centerY" secondItem="detail-image" secondAttribute="centerY" id="d-spin-y"/>
+                                        </constraints>
+                                    </view>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstItem="detail-content" firstAttribute="bottom" secondItem="detail-scroll" secondAttribute="bottom" id="d-content-bottom"/>
+                                    <constraint firstItem="detail-content" firstAttribute="leading" secondItem="detail-scroll" secondAttribute="leading" id="d-content-leading"/>
+                                    <constraint firstItem="detail-content" firstAttribute="top" secondItem="detail-scroll" secondAttribute="top" id="d-content-top"/>
+                                    <constraint firstItem="detail-content" firstAttribute="trailing" secondItem="detail-scroll" secondAttribute="trailing" id="d-content-trailing"/>
+                                    <constraint firstItem="detail-content" firstAttribute="width" secondItem="detail-scroll" secondAttribute="width" id="d-content-width"/>
+                                </constraints>
+                            </scrollView>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="detail-add">
+                                <rect key="frame" x="20" y="724" width="353" height="52"/>
+                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="17"/>
+                                <state key="normal" title="Add to cart"/>
+                                <connections>
+                                    <action selector="addToCartTapped:" destination="detail-vc" eventType="touchUpInside" id="detail-add-action"/>
+                                </connections>
+                            </button>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="detail-safe"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="detail-add" firstAttribute="bottom" secondItem="detail-safe" secondAttribute="bottom" constant="-8" id="d-button-bottom"/>
+                            <constraint firstItem="detail-add" firstAttribute="height" constant="52" id="d-button-height"/>
+                            <constraint firstItem="detail-add" firstAttribute="leading" secondItem="detail-safe" secondAttribute="leading" constant="20" id="d-button-leading"/>
+                            <constraint firstItem="detail-add" firstAttribute="top" secondItem="detail-scroll" secondAttribute="bottom" constant="8" id="d-button-top"/>
+                            <constraint firstItem="detail-add" firstAttribute="trailing" secondItem="detail-safe" secondAttribute="trailing" constant="-20" id="d-button-trailing"/>
+                            <constraint firstItem="detail-scroll" firstAttribute="leading" secondItem="detail-safe" secondAttribute="leading" id="d-scroll-leading"/>
+                            <constraint firstItem="detail-scroll" firstAttribute="top" secondItem="detail-safe" secondAttribute="top" id="d-scroll-top"/>
+                            <constraint firstItem="detail-scroll" firstAttribute="trailing" secondItem="detail-safe" secondAttribute="trailing" id="d-scroll-trailing"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Meal details" id="detail-navitem"/>
+                    <connections>
+                        <outlet property="activityIndicator" destination="detail-spinner" id="d-out-spinner"/>
+                        <outlet property="addButton" destination="detail-add" id="d-out-add"/>
+                        <outlet property="categoryLabel" destination="detail-category" id="d-out-category"/>
+                        <outlet property="ingredientsLabel" destination="detail-ingredients" id="d-out-ingredients"/>
+                        <outlet property="instructionsLabel" destination="detail-instructions" id="d-out-instructions"/>
+                        <outlet property="mealImageView" destination="detail-image" id="d-out-image"/>
+                        <outlet property="nameLabel" destination="detail-name" id="d-out-name"/>
+                        <outlet property="priceLabel" destination="detail-price" id="d-out-price"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="detail-first" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-772" y="-672"/>
+        </scene>
+        <!--Checkout-->
+        <scene sceneID="scene-cart">
+            <objects>
+                <viewController storyboardIdentifier="CartViewController" id="cart-vc" customClass="CartViewController" customModule="QuickBites" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="cart-view">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                        <subviews>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="insetGrouped" rowHeight="82" estimatedRowHeight="82" sectionHeaderHeight="22" sectionFooterHeight="22" translatesAutoresizingMaskIntoConstraints="NO" id="cart-table">
+                                <rect key="frame" x="8" y="126" width="377" height="220"/>
+                                <prototypes>
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" reuseIdentifier="CartLineCell" textLabel="cart-cell-title" detailTextLabel="cart-cell-detail" style="IBUITableViewCellStyleSubtitle" id="cart-cell">
+                                        <rect key="frame" x="20" y="55.333332061767578" width="337" height="82"/>
+                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="cart-cell" id="cart-cell-content">
+                                            <rect key="frame" x="0.0" y="0.0" width="337" height="82"/>
+                                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                            <subviews>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Meal × 1" lineBreakMode="tailTruncation" numberOfLines="2" translatesAutoresizingMaskIntoConstraints="NO" id="cart-cell-title">
+                                                    <rect key="frame" x="16" y="20.333333333333336" width="62" height="19.333333333333332"/>
+                                                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                                    <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="16"/>
+                                                </label>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="1,200 ₸" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="cart-cell-detail">
+                                                    <rect key="frame" x="16" y="42.333333333333329" width="48" height="17"/>
+                                                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                                    <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                </label>
+                                            </subviews>
+                                        </tableViewCellContentView>
+                                    </tableViewCell>
+                                </prototypes>
+                                <connections>
+                                    <outlet property="dataSource" destination="cart-vc" id="cart-data"/>
+                                    <outlet property="delegate" destination="cart-vc" id="cart-delegate"/>
+                                </connections>
+                            </tableView>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Your cart is empty. Add a meal from the menu." textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" translatesAutoresizingMaskIntoConstraints="NO" id="cart-empty">
+                                <rect key="frame" x="30" y="217" width="333" height="38.333333333333343"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Total" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="cart-total-title">
+                                <rect key="frame" x="16.000000000000004" y="364" width="41.333333333333343" height="21.666666666666686"/>
+                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="18"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="right" text="0 ₸" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="cart-total">
+                                <rect key="frame" x="343.33333333333331" y="361.66666666666669" width="33.666666666666686" height="26.333333333333314"/>
+                                <fontDescription key="fontDescription" type="boldSystem" pointSize="22"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Pickup time" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="cart-pickup-title">
+                                <rect key="frame" x="16.000000000000007" y="405.66666666666669" width="98.666666666666686" height="21.666666666666686"/>
+                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="18"/>
+                            </label>
+                            <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="cart-pickup">
+                                <rect key="frame" x="8" y="435.33333333333331" width="377" height="32"/>
+                                <segments>
+                                    <segment title="12:30"/>
+                                    <segment title="12:45"/>
+                                    <segment title="13:00"/>
+                                    <segment title="13:15"/>
+                                </segments>
+                            </segmentedControl>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Payment" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="cart-payment-title">
+                                <rect key="frame" x="16" y="486.33333333333331" width="74" height="21.666666666666686"/>
+                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="18"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="◉  Pay at Pickup" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="cart-payment">
+                                <rect key="frame" x="16" y="518" width="121" height="19.333333333333371"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                <color key="textColor" red="0.10000000000000001" green="0.41999999999999998" blue="0.27000000000000002" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Demo only — no real charges" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="cart-demo">
+                                <rect key="frame" x="16" y="541.33333333333337" width="176" height="15.666666666666629"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="13"/>
+                                <color key="textColor" red="0.41999999999999998" green="0.47999999999999998" blue="0.42999999999999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                            </label>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="cart-place">
+                                <rect key="frame" x="8" y="720" width="377" height="52"/>
+                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="17"/>
+                                <state key="normal" title="Place order"/>
+                                <connections>
+                                    <action selector="placeOrderTapped:" destination="cart-vc" eventType="touchUpInside" id="cart-place-action"/>
+                                </connections>
+                            </button>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="cart-safe"/>
+                        <color key="backgroundColor" red="0.96999999999999997" green="0.96999999999999997" blue="0.93999999999999995" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <constraints>
+                            <constraint firstItem="cart-demo" firstAttribute="leading" secondItem="cart-payment" secondAttribute="leading" id="c-demo-leading"/>
+                            <constraint firstItem="cart-demo" firstAttribute="top" secondItem="cart-payment" secondAttribute="bottom" constant="4" id="c-demo-top"/>
+                            <constraint firstItem="cart-empty" firstAttribute="leading" secondItem="cart-safe" secondAttribute="leading" constant="30" id="c-empty-lead"/>
+                            <constraint firstItem="cart-empty" firstAttribute="trailing" secondItem="cart-safe" secondAttribute="trailing" constant="-30" id="c-empty-trail"/>
+                            <constraint firstItem="cart-empty" firstAttribute="centerX" secondItem="cart-safe" secondAttribute="centerX" id="c-empty-x"/>
+                            <constraint firstItem="cart-empty" firstAttribute="centerY" secondItem="cart-table" secondAttribute="centerY" id="c-empty-y"/>
+                            <constraint firstItem="cart-payment" firstAttribute="leading" secondItem="cart-total-title" secondAttribute="leading" id="c-payment-leading"/>
+                            <constraint firstItem="cart-payment-title" firstAttribute="leading" secondItem="cart-total-title" secondAttribute="leading" id="c-payment-title-leading"/>
+                            <constraint firstItem="cart-payment-title" firstAttribute="top" secondItem="cart-pickup" secondAttribute="bottom" constant="20" id="c-payment-title-top"/>
+                            <constraint firstItem="cart-payment" firstAttribute="top" secondItem="cart-payment-title" secondAttribute="bottom" constant="10" id="c-payment-top"/>
+                            <constraint firstItem="cart-pickup" firstAttribute="leading" secondItem="cart-table" secondAttribute="leading" id="c-pickup-leading"/>
+                            <constraint firstItem="cart-pickup-title" firstAttribute="leading" secondItem="cart-total-title" secondAttribute="leading" id="c-pickup-title-leading"/>
+                            <constraint firstItem="cart-pickup-title" firstAttribute="top" secondItem="cart-total-title" secondAttribute="bottom" constant="20" id="c-pickup-title-top"/>
+                            <constraint firstItem="cart-pickup" firstAttribute="top" secondItem="cart-pickup-title" secondAttribute="bottom" constant="8" id="c-pickup-top"/>
+                            <constraint firstItem="cart-pickup" firstAttribute="trailing" secondItem="cart-table" secondAttribute="trailing" id="c-pickup-trailing"/>
+                            <constraint firstItem="cart-place" firstAttribute="bottom" secondItem="cart-safe" secondAttribute="bottom" constant="-12" id="c-place-bottom"/>
+                            <constraint firstItem="cart-place" firstAttribute="height" constant="52" id="c-place-height"/>
+                            <constraint firstItem="cart-place" firstAttribute="leading" secondItem="cart-table" secondAttribute="leading" id="c-place-leading"/>
+                            <constraint firstItem="cart-place" firstAttribute="trailing" secondItem="cart-table" secondAttribute="trailing" id="c-place-trailing"/>
+                            <constraint firstItem="cart-table" firstAttribute="height" constant="220" id="c-table-height"/>
+                            <constraint firstItem="cart-table" firstAttribute="leading" secondItem="cart-safe" secondAttribute="leading" constant="8" id="c-table-leading"/>
+                            <constraint firstItem="cart-table" firstAttribute="top" secondItem="cart-safe" secondAttribute="top" constant="8" id="c-table-top"/>
+                            <constraint firstItem="cart-table" firstAttribute="trailing" secondItem="cart-safe" secondAttribute="trailing" constant="-8" id="c-table-trailing"/>
+                            <constraint firstItem="cart-total" firstAttribute="centerY" secondItem="cart-total-title" secondAttribute="centerY" id="c-total-center"/>
+                            <constraint firstItem="cart-total-title" firstAttribute="leading" secondItem="cart-table" secondAttribute="leading" constant="8" id="c-total-title-leading"/>
+                            <constraint firstItem="cart-total-title" firstAttribute="top" secondItem="cart-table" secondAttribute="bottom" constant="18" id="c-total-title-top"/>
+                            <constraint firstItem="cart-total" firstAttribute="trailing" secondItem="cart-table" secondAttribute="trailing" constant="-8" id="c-total-trailing"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Checkout" id="cart-nav"/>
+                    <connections>
+                        <outlet property="emptyLabel" destination="cart-empty" id="c-out-empty"/>
+                        <outlet property="pickupControl" destination="cart-pickup" id="c-out-pickup"/>
+                        <outlet property="placeOrderButton" destination="cart-place" id="c-out-place"/>
+                        <outlet property="tableView" destination="cart-table" id="c-out-table"/>
+                        <outlet property="totalLabel" destination="cart-total" id="c-out-total"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="cart-first" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-772" y="-672"/>
+        </scene>
+        <!--Order confirmed-->
+        <scene sceneID="scene-confirm">
+            <objects>
+                <viewController storyboardIdentifier="OrderConfirmationViewController" id="confirm-vc" customClass="OrderConfirmationViewController" customModule="QuickBites" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="confirm-view">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                        <subviews>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Order created!" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="confirm-title">
+                                <rect key="frame" x="24" y="146" width="191" height="33.666666666666657"/>
+                                <fontDescription key="fontDescription" type="boldSystem" pointSize="28"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="We'll keep you updated." lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="confirm-subtitle">
+                                <rect key="frame" x="24" y="185.66666666666666" width="164.33333333333334" height="18"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="PICKUP CODE" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="confirm-code-title">
+                                <rect key="frame" x="23.999999999999993" y="231.66666666666666" width="89.333333333333314" height="15.666666666666657"/>
+                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="13"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="center" text="4827" textAlignment="center" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="confirm-code">
+                                <rect key="frame" x="24" y="251.33333333333337" width="345" height="67"/>
+                                <fontDescription key="fontDescription" type="boldSystem" pointSize="56"/>
+                                <color key="textColor" red="0.10000000000000001" green="0.41999999999999998" blue="0.27000000000000002" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Show this code at the counter." lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="confirm-code-hint">
+                                <rect key="frame" x="24" y="320.33333333333331" width="196.33333333333334" height="17"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Pickup at 12:30" lineBreakMode="tailTruncation" numberOfLines="0" translatesAutoresizingMaskIntoConstraints="NO" id="confirm-time">
+                                <rect key="frame" x="24" y="351.33333333333331" width="345" height="19.333333333333314"/>
+                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="16"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Order summary" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="confirm-items-title">
+                                <rect key="frame" x="24" y="400.66666666666669" width="138.33333333333334" height="23"/>
+                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="19"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Chicken Pilaf × 1" lineBreakMode="tailTruncation" numberOfLines="0" translatesAutoresizingMaskIntoConstraints="NO" id="confirm-items">
+                                <rect key="frame" x="24" y="433.66666666666669" width="345" height="18"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Total" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="confirm-total-title">
+                                <rect key="frame" x="24" y="467.66666666666669" width="39" height="20.333333333333314"/>
+                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="17"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="right" text="1,200 ₸" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="confirm-total">
+                                <rect key="frame" x="298" y="466" width="71" height="24"/>
+                                <fontDescription key="fontDescription" type="boldSystem" pointSize="20"/>
+                            </label>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="confirm-home">
+                                <rect key="frame" x="24" y="716" width="345" height="52"/>
+                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="17"/>
+                                <state key="normal" title="Back to Menu"/>
+                                <connections>
+                                    <action selector="backToMenuTapped:" destination="confirm-vc" eventType="touchUpInside" id="confirm-home-action"/>
+                                </connections>
+                            </button>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="confirm-safe"/>
+                        <color key="backgroundColor" red="0.96999999999999997" green="0.96999999999999997" blue="0.93999999999999995" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <constraints>
+                            <constraint firstItem="confirm-code" firstAttribute="leading" secondItem="confirm-title" secondAttribute="leading" id="o-code-leading"/>
+                            <constraint firstItem="confirm-code" firstAttribute="top" secondItem="confirm-code-title" secondAttribute="bottom" constant="4" id="o-code-top"/>
+                            <constraint firstItem="confirm-code" firstAttribute="trailing" secondItem="confirm-safe" secondAttribute="trailing" constant="-24" id="o-code-trailing"/>
+                            <constraint firstItem="confirm-code-title" firstAttribute="leading" secondItem="confirm-title" secondAttribute="leading" id="o-codetitle-leading"/>
+                            <constraint firstItem="confirm-code-title" firstAttribute="top" secondItem="confirm-subtitle" secondAttribute="bottom" constant="28" id="o-codetitle-top"/>
+                            <constraint firstItem="confirm-code-hint" firstAttribute="leading" secondItem="confirm-title" secondAttribute="leading" id="o-hint-leading"/>
+                            <constraint firstItem="confirm-code-hint" firstAttribute="top" secondItem="confirm-code" secondAttribute="bottom" constant="2" id="o-hint-top"/>
+                            <constraint firstItem="confirm-home" firstAttribute="bottom" secondItem="confirm-safe" secondAttribute="bottom" constant="-16" id="o-home-bottom"/>
+                            <constraint firstItem="confirm-home" firstAttribute="height" constant="52" id="o-home-height"/>
+                            <constraint firstItem="confirm-home" firstAttribute="leading" secondItem="confirm-title" secondAttribute="leading" id="o-home-leading"/>
+                            <constraint firstItem="confirm-home" firstAttribute="trailing" secondItem="confirm-code" secondAttribute="trailing" id="o-home-trailing"/>
+                            <constraint firstItem="confirm-items" firstAttribute="leading" secondItem="confirm-title" secondAttribute="leading" id="o-items-leading"/>
+                            <constraint firstItem="confirm-items" firstAttribute="top" secondItem="confirm-items-title" secondAttribute="bottom" constant="10" id="o-items-top"/>
+                            <constraint firstItem="confirm-items" firstAttribute="trailing" secondItem="confirm-code" secondAttribute="trailing" id="o-items-trailing"/>
+                            <constraint firstItem="confirm-items-title" firstAttribute="leading" secondItem="confirm-title" secondAttribute="leading" id="o-itemstitle-leading"/>
+                            <constraint firstItem="confirm-items-title" firstAttribute="top" secondItem="confirm-time" secondAttribute="bottom" constant="30" id="o-itemstitle-top"/>
+                            <constraint firstItem="confirm-subtitle" firstAttribute="leading" secondItem="confirm-title" secondAttribute="leading" id="o-sub-leading"/>
+                            <constraint firstItem="confirm-subtitle" firstAttribute="top" secondItem="confirm-title" secondAttribute="bottom" constant="6" id="o-sub-top"/>
+                            <constraint firstItem="confirm-time" firstAttribute="leading" secondItem="confirm-title" secondAttribute="leading" id="o-time-leading"/>
+                            <constraint firstItem="confirm-time" firstAttribute="top" secondItem="confirm-code-hint" secondAttribute="bottom" constant="14" id="o-time-top"/>
+                            <constraint firstItem="confirm-time" firstAttribute="trailing" secondItem="confirm-code" secondAttribute="trailing" id="o-time-trailing"/>
+                            <constraint firstItem="confirm-title" firstAttribute="leading" secondItem="confirm-safe" secondAttribute="leading" constant="24" id="o-title-leading"/>
+                            <constraint firstItem="confirm-title" firstAttribute="top" secondItem="confirm-safe" secondAttribute="top" constant="28" id="o-title-top"/>
+                            <constraint firstItem="confirm-total" firstAttribute="centerY" secondItem="confirm-total-title" secondAttribute="centerY" id="o-total-center"/>
+                            <constraint firstItem="confirm-total-title" firstAttribute="leading" secondItem="confirm-title" secondAttribute="leading" id="o-total-title-leading"/>
+                            <constraint firstItem="confirm-total-title" firstAttribute="top" secondItem="confirm-items" secondAttribute="bottom" constant="16" id="o-total-title-top"/>
+                            <constraint firstItem="confirm-total" firstAttribute="trailing" secondItem="confirm-code" secondAttribute="trailing" id="o-total-trailing"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Order confirmed" id="confirm-nav"/>
+                    <connections>
+                        <outlet property="codeLabel" destination="confirm-code" id="o-out-code"/>
+                        <outlet property="homeButton" destination="confirm-home" id="o-out-home"/>
+                        <outlet property="itemsLabel" destination="confirm-items" id="o-out-items"/>
+                        <outlet property="pickupTimeLabel" destination="confirm-time" id="o-out-time"/>
+                        <outlet property="totalLabel" destination="confirm-total" id="o-out-total"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="confirm-first" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-772" y="-672"/>
+        </scene>
+    </scenes>
+    <resources>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>
