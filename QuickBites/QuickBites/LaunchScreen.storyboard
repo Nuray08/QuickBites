@@ -1,0 +1,47 @@
+<?xml version='1.0' encoding='utf-8'?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23094" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="QB-531-ID" launchScreen="YES">
+  <device id="retina6_12" orientation="portrait" appearance="light" />
+  <dependencies>
+    <deployment identifier="iOS" />
+    <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23084" />
+    <capability name="Safe area layout guides" minToolsVersion="9.0" />
+  </dependencies>
+  <scenes>
+    <scene sceneID="QB-532-ID">
+      <objects>
+        <viewController id="QB-531-ID" sceneMemberID="viewController">
+          <view key="view" contentMode="scaleToFill" id="QB-533-ID">
+            <rect key="frame" x="0" y="0" width="402" height="874" />
+            <color key="backgroundColor" red="0.9803921568627451" green="0.9764705882352941" blue="0.9647058823529412" alpha="1" colorSpace="custom" customColorSpace="sRGB" />
+            <subviews>
+              <stackView translatesAutoresizingMaskIntoConstraints="NO" id="QB-534-ID" axis="vertical" spacing="8" distribution="fill" alignment="fill">
+                <rect key="frame" x="0" y="0" width="362" height="44" />
+                <subviews>
+                  <label translatesAutoresizingMaskIntoConstraints="NO" id="QB-535-ID" text="QuickBites" numberOfLines="0" textAlignment="center" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" opaque="NO">
+                    <rect key="frame" x="0" y="0" width="362" height="44" />
+                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace" />
+                    <fontDescription key="fontDescription" type="boldSystem" pointSize="36" />
+                    <color key="textColor" red="0.12941176470588237" green="0.4196078431372549" blue="0.27450980392156865" alpha="1" colorSpace="custom" customColorSpace="sRGB" />
+                  </label>
+                  <label translatesAutoresizingMaskIntoConstraints="NO" id="QB-536-ID" text="Campus food made simple." numberOfLines="0" textAlignment="center" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" opaque="NO">
+                    <rect key="frame" x="0" y="0" width="362" height="44" />
+                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace" />
+                    <fontDescription key="fontDescription" type="system" pointSize="16" />
+                    <color key="textColor" red="0.40784313725490196" green="0.4588235294117647" blue="0.42745098039215684" alpha="1" colorSpace="custom" customColorSpace="sRGB" />
+                  </label>
+                </subviews>
+              </stackView>
+            </subviews>
+            <viewLayoutGuide key="safeArea" id="QB-537-ID" />
+            <constraints>
+              <constraint firstItem="QB-534-ID" firstAttribute="centerX" secondItem="QB-537-ID" secondAttribute="centerX" id="QB-538-ID" />
+              <constraint firstItem="QB-534-ID" firstAttribute="centerY" secondItem="QB-537-ID" secondAttribute="centerY" id="QB-539-ID" />
+            </constraints>
+          </view>
+        </viewController>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="QB-540-ID" sceneMemberID="firstResponder" />
+      </objects>
+      <point key="canvasLocation" x="0" y="0" />
+    </scene>
+  </scenes>
+</document>
